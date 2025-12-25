@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+{% load i18n static %}
+
+{% block main-content %}
+<div class="bg-body-tertiary p-3 rounded">
+    <h1>Topic (Work / Career)</h1>
+    <p class="lead">Talk about your job or the career you want. Explain what skills are needed and why you chose it.</p>
+    <div hidden id="sub-topic-url" data-url="{% url 'app_sub_topic:sub_topic_url' tc='all' %}"></div>
+    <hr>
+    <div>
+        <table class="table table-hover" id="tbl-topic">
+            <thead>
+                <tr>
+                    <th scope="col" class="col-1 fw-bold">#</th>
+                    <th scope="col" class="col-2 fw-bold">Topic</th>
+                    <th scope="col" class="col-7 fw-bold">Description</th>
+                    <th scope="col" class="col-2 fw-bold">DateTime</th>
+                </tr>
+            </thead>
+            <tbody class="table-group-divider">
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock main-content %}
+
+{% block external-js %}
+{{ block.super }}
+{% csrf_token %}
+<script src="{% static 'app_home/js/view_topic.js' %}"></script>
+{% endblock external-js %}

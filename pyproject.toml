@@ -1,0 +1,15 @@
+[project]
+name = "simple_study"
+version = "0.1.0"
+description = "Default template for PDM package"
+authors = [
+    {name = "amitkumarram7575", email = "amitkumarram7575@gmail.com"},
+]
+dependencies = ["django>=5.2.8", "pandas>=2.3.3"]
+requires-python = "==3.12.*"
+readme = "README.md"
+license = {text = "Proprietor"}
+
+
+[tool.pdm]
+distribution = false

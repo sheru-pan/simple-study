@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+{% load static x_templatetags %}
+<html lang="en" data-bs-theme="light">
+
+<head>
+	<title>{% x_html_title title subtitle %}</title>
+	<link href="{% static 'vendor/css/bootstrap.min.css' %}" rel="stylesheet">
+	<link href="{% static 'vendor/css/dataTables.bootstrap5.css' %}" rel="stylesheet">
+	<link href="{% static 'vendor/css/dataTables.bootstrap5.min.css' %}" rel="stylesheet">
+	{% block external-css %}{% endblock external-css %}
+	<style>
+		#page-loader {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: #ffffff;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			z-index: 99999;
+		}
+	</style>
+
+</head>
+
+<body>
+
+	<!-- PAGE LOADER -->
+	<div id="page-loader" class="d-none">
+		<div class="spinner-border text-info" role="status"></div>
+	</div>
+
+
+	<nav class="navbar navbar-expand-md navbar-info fixed-top bg-info">
+		<div class="container-fluid"> <a class="navbar-brand text-body" href="#">Simple Study</a> <button
+				class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+				aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"> <span
+					class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarCollapse">
+				<ul class="navbar-nav me-auto mb-2 mb-md-0">
+					<li class="nav-item"> <a class="nav-link {% if title == 'Topic' %}active{% endif %}"
+							href="{% url 'app_topic:topic_url' %}">Topic</a> </li>
+					<li class="nav-item"> <a class="nav-link {% if title == 'Sub-Topic' %}active{% endif %}"
+							href="{% url 'app_sub_topic:sub_topic_url' tc='all' %}">Sub-Topic</a> </li>
+					<li class="nav-item"> <a class="nav-link disabled" aria-disabled="true">Disabled</a> </li>
+				</ul>
+				<!-- <form class="d-flex" role="search"> <input class="form-control me-2" type="search" placeholder="Search"
+						aria-label="Search"> <button class="btn btn-outline-success" type="submit">Search</button>
+				</form> -->
+			</div>
+		</div>
+	</nav>
+	<hr>
+	<main class="container-fluid mt-5">
+		{% block main-content %}{% endblock main-content %}
+
+	</main>
+	<hr>
+
+
+
+	<script src="{% static 'vendor/js/jquery.min.js' %}"></script>
+	<script src="{% static 'vendor/js/bootstrap.bundle.min.js' %}"></script>
+	<script src="{% static 'vendor/js/dataTables.min.js' %}"></script>
+	<script src="{% static 'vendor/js/dataTables.bootstrap5.min.js' %}"></script>
+	{% block external-js %}{% endblock external-js %}
+
+</body>
+
+</html>

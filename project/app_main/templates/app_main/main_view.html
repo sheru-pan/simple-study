@@ -1,0 +1,118 @@
+{% extends "core/base.html" %}
+{% load i18n static %}
+
+{% block main-content %}
+<div class="bg-body-tertiary p-3 rounded">
+    <div hidden id="topic-code" data-text="{{topic_code.id|default:'all'}}"></div>
+    <h1>{{ topic_code|default:"All Sub Topic" }}</h1>
+    <p class="lead">{{ topic_code.note|default:"Show to all sub topic" }}
+    </p>
+    <hr>
+    <div>
+        <table class="table table-hover" id="tbl-sub-topic">
+            <thead>
+                <tr>
+                    <th scope="col" class="col-1 fw-bold">#</th>
+                    <th scope="col" class="col-2 fw-bold">Topic</th>
+                    <!-- <th scope="col" class="col-1 fw-bold">Title</th> -->
+                    <th scope="col" class="col-1 fw-bold">Option</th>
+                    <th scope="col" class="col-2 fw-bold">Question</th>
+                    <th scope="col" class="col-5 fw-bold">Answer</th>
+                    <!-- <th scope="col" class="col-2 fw-bold">Note</th> -->
+                </tr>
+            </thead>
+            <tbody class="table-group-divider">
+            </tbody>
+        </table>
+    </div>
+</div>
+<hr>
+<div class="bg-body-tertiary p-3 rounded">
+    <div class="row">
+
+
+        <div class="col-sm-9 mb-3 mb-sm-0">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title" id="question-title">Set Question</h5>
+                    <p class="card-text" id="question-text"></p>
+                    <p class="card-text" id="answer-text-hide" hidden></p>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="show-and-hide">
+                        <label class="form-check-label" for="show-and-hide">Answer Text Show and Hide</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-sm-3 mb-3 mb-sm-0">
+            <div class="card">
+                <div class="card-body">
+
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="suggestion-word" checked>
+                        <label class="form-check-label" for="suggestion-word">Auto Suggestion</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="clear-repeat">
+                        <label class="form-check-label" for="clear-repeat">Clear and Repeat</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="clear-set-random">
+                        <label class="form-check-label" for="clear-set-random">Clear and Set Random</label>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12 d-flex align-items-center gap-2">
+                            <button type="button" onclick="randomClick()" class="btn btn-outline-primary">
+                                Set Random
+                            </button>
+
+                            <select class="form-select w-auto" id="set-time" title="Set delay In Milli seconds" disabled>
+                                <!-- <option selected>Open this</option> -->
+                                <option value="1000" title="1 second">1000ms</option>
+                                <option value="3000" title="3 second">3000ms</option>
+                                <option value="5000" title="5 second" selected>5000ms</option>
+                                <option value="8000" title="8 second">8000ms</option>
+                                <option value="10000" title="8 second">10000ms</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
+
+<div class="bg-body-tertiary p-3 rounded">
+    <div class="row">
+        <div class="col">
+            <div class="form-floating">
+                <!-- <textarea class="form-control" id="keyTextarea" placeholder="Leave a comment here"
+                    style="height: 150px"></textarea> -->
+
+                <p id="userTextArea" contenteditable="true" class="form-control bg-white" style="height: 150px"></p>
+                <!-- <div id="suggestion" style="margin-top:10px; color:gray;"></div> -->
+                <label for="floatingTextarea2">Comments</label>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock main-content %}
+
+{% block external-js %}
+{{ block.super }}
+{% csrf_token %}
+<script>
+    // document.getElementById("page-loader").classList.remove("d-none");
+    document.getElementById("page-loader").classList.add("d-none");
+</script>
+<script src="{% static 'app_main/js/view_sub_topic.js' %}"></script>
+<script src="{% static 'app_main/js/set_sub_topic.js' %}"></script>
+
+{% endblock external-js %}
